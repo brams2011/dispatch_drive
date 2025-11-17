@@ -1,0 +1,33 @@
+{
+  "name": "dispatch-drive",
+  "version": "1.0.0",
+  "description": "Taxi dispatch platform - MVP",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "mobile-passenger",
+    "mobile-driver",
+    "admin-web",
+    "shared"
+  ],
+  "scripts": {
+    "install:all": "npm install && npm run install:backend && npm run install:mobile-passenger && npm run install:mobile-driver && npm run install:admin",
+    "install:backend": "cd backend && npm install",
+    "install:mobile-passenger": "cd mobile-passenger && npm install",
+    "install:mobile-driver": "cd mobile-driver && npm install",
+    "install:admin": "cd admin-web && npm install",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:admin": "cd admin-web && npm start",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "keywords": [
+    "taxi",
+    "dispatch",
+    "uber",
+    "ride-hailing"
+  ],
+  "author": "",
+  "license": "MIT"
+}
