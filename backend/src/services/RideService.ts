@@ -6,7 +6,7 @@ import { AppError } from '../middleware/errorHandler';
 import { GeolocationService } from './GeolocationService';
 import { PricingService } from './PricingService';
 import { MatchingService } from './MatchingService';
-import { MoreThan } from 'typeorm';
+import { In } from 'typeorm';
 
 export interface CreateRideDTO {
   pickupLatitude: number;
@@ -319,7 +319,7 @@ export class RideService {
     const ride = await this.rideRepository.findOne({
       where: {
         ...where,
-        status: MoreThan('requested') as any
+        status: In(['requested', 'accepted', 'driver_arrived', 'in_progress'])
       },
       relations: ['passenger', 'driver', 'driver.user', 'vehicle'],
       order: { createdAt: 'DESC' }
@@ -331,7 +331,7 @@ export class RideService {
   private async getActiveRidesCount(): Promise<number> {
     return await this.rideRepository.count({
       where: {
-        status: MoreThan('requested') as any
+        status: In(['requested', 'accepted', 'driver_arrived', 'in_progress'])
       }
     });
   }
